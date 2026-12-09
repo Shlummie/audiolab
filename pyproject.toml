@@ -1,0 +1,29 @@
+[project]
+name = "audiolab"
+version = "0.1.0"
+description = "Audio Lab: live spectrogram and spectrum experiments with a desktop app, a command line and an MCP server"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "av>=19.0.2",
+    "mcp>=2.3.0",
+    "numpy",
+    "onnxruntime>=1.31.1",
+    "pyqtgraph",
+    "pyside6-essentials",
+    "sounddevice",
+    "soundfile",
+]
+
+[project.scripts]
+audiolab = "audiolab.cli:main"
+
+[project.gui-scripts]
+audiolab-gui = "audiolab.app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["audiolab"]

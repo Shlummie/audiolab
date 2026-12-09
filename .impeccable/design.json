@@ -1,0 +1,770 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-05T08:14:23+00:00",
+  "title": "Design System: Audio Lab",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "oklch(23.1% 0.010 268)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel Grey",
+        "canonical": "oklch(26.9% 0.014 267)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field Black",
+        "canonical": "oklch(20.9% 0.009 264)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(34.9% 0.018 268)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(93.1% 0.003 265)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "oklch(70.7% 0.017 257)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "disabled": {
+        "role": "neutral",
+        "displayName": "Disabled Ink",
+        "canonical": "oklch(54.7% 0.016 258)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "toolbar-bg": {
+        "role": "neutral",
+        "displayName": "Toolbar Grey",
+        "canonical": "oklch(25.1% 0.012 264)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover Wash",
+        "canonical": "oklch(30.9% 0.015 264)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "checked": {
+        "role": "neutral",
+        "displayName": "Checked Grey",
+        "canonical": "oklch(37.3% 0.027 259)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "button": {
+        "role": "neutral",
+        "displayName": "Control Grey",
+        "canonical": "oklch(30.9% 0.015 264)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "button-border": {
+        "role": "neutral",
+        "displayName": "Button Edge",
+        "canonical": "oklch(37.5% 0.020 266)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "button-hover": {
+        "role": "neutral",
+        "displayName": "Button Hover",
+        "canonical": "oklch(34.8% 0.019 264)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "pressed": {
+        "role": "neutral",
+        "displayName": "Pressed Grey",
+        "canonical": "oklch(28.4% 0.014 262)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "indicator-border": {
+        "role": "neutral",
+        "displayName": "Checkbox Edge",
+        "canonical": "oklch(54.7% 0.016 258)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "oklch(54.7% 0.016 258)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "oklch(70.5% 0.158 253)",
+        "tonalRamp": [
+          "#000433",
+          "#002061",
+          "#003e92",
+          "#0061b7",
+          "#2e84dd",
+          "#54a8ff",
+          "#9dcdff",
+          "#def1ff"
+        ]
+      },
+      "primary": {
+        "role": "primary",
+        "displayName": "Action Blue",
+        "canonical": "oklch(55.7% 0.172 260)",
+        "tonalRamp": [
+          "#000038",
+          "#001a68",
+          "#00389a",
+          "#1a5bc0",
+          "#3e7fe7",
+          "#69a4ff",
+          "#a5cbff",
+          "#e1f0ff"
+        ]
+      },
+      "primary-border": {
+        "role": "primary",
+        "displayName": "Action Blue Edge",
+        "canonical": "oklch(60.7% 0.170 259)",
+        "tonalRamp": [
+          "#000037",
+          "#001a67",
+          "#00389a",
+          "#185cbf",
+          "#3d7fe6",
+          "#68a4ff",
+          "#a5cbff",
+          "#e1f0ff"
+        ]
+      },
+      "primary-hover": {
+        "role": "primary",
+        "displayName": "Action Blue Hover",
+        "canonical": "oklch(51.8% 0.159 260)",
+        "tonalRamp": [
+          "#000a26",
+          "#002259",
+          "#003c92",
+          "#235dba",
+          "#4480e0",
+          "#6ca4ff",
+          "#aacafe",
+          "#e5effe"
+        ]
+      },
+      "primary-pressed": {
+        "role": "primary",
+        "displayName": "Action Blue Pressed",
+        "canonical": "oklch(47.4% 0.147 260)",
+        "tonalRamp": [
+          "#000a25",
+          "#012259",
+          "#063c8f",
+          "#2a5eb4",
+          "#4a80d9",
+          "#6da4ff",
+          "#aacafe",
+          "#e5effe"
+        ]
+      },
+      "select-bg": {
+        "role": "primary",
+        "displayName": "Selection Slate",
+        "canonical": "oklch(33.1% 0.032 260)",
+        "tonalRamp": [
+          "#060b14",
+          "#1e2532",
+          "#384353",
+          "#576274",
+          "#778396",
+          "#9aa6b9",
+          "#bfcadb",
+          "#e7effc"
+        ]
+      },
+      "select-border": {
+        "role": "primary",
+        "displayName": "Selection Edge",
+        "canonical": "oklch(46.5% 0.080 258)",
+        "tonalRamp": [
+          "#010a20",
+          "#0e2545",
+          "#25426c",
+          "#44628f",
+          "#6484b3",
+          "#86a7d8",
+          "#afcbf5",
+          "#e1f0ff"
+        ]
+      },
+      "good": {
+        "role": "secondary",
+        "displayName": "Steady Green",
+        "canonical": "oklch(76.2% 0.154 159)",
+        "tonalRamp": [
+          "#001105",
+          "#002f17",
+          "#00512e",
+          "#007647",
+          "#009d60",
+          "#2ac282",
+          "#78e3ab",
+          "#b4ffd7"
+        ]
+      },
+      "warn": {
+        "role": "secondary",
+        "displayName": "Caution Amber",
+        "canonical": "oklch(82.1% 0.147 81)",
+        "tonalRamp": [
+          "#140900",
+          "#352100",
+          "#593c00",
+          "#805900",
+          "#ab7800",
+          "#d4990c",
+          "#f2c167",
+          "#ffe9a6"
+        ]
+      },
+      "bad": {
+        "role": "secondary",
+        "displayName": "Signal Red",
+        "canonical": "oklch(69.1% 0.199 24)",
+        "tonalRamp": [
+          "#220000",
+          "#510003",
+          "#830010",
+          "#b70121",
+          "#e13e43",
+          "#ff706c",
+          "#ffb0ab",
+          "#ffe6e3"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Stop Red",
+        "canonical": "oklch(49.8% 0.139 24)",
+        "tonalRamp": [
+          "#220000",
+          "#4f0005",
+          "#7c111a",
+          "#a13939",
+          "#c85c59",
+          "#f07f7a",
+          "#ffaea9",
+          "#ffe5e2"
+        ]
+      },
+      "danger-border": {
+        "role": "secondary",
+        "displayName": "Stop Red Edge",
+        "canonical": "oklch(56.0% 0.147 23)",
+        "tonalRamp": [
+          "#230000",
+          "#510004",
+          "#7e0818",
+          "#a43537",
+          "#cb5957",
+          "#f37c79",
+          "#ffb0ab",
+          "#ffe6e3"
+        ]
+      },
+      "danger-hover": {
+        "role": "secondary",
+        "displayName": "Stop Red Hover",
+        "canonical": "oklch(46.2% 0.129 24)",
+        "tonalRamp": [
+          "#210002",
+          "#4f0009",
+          "#791b1f",
+          "#9e3e3d",
+          "#c3605c",
+          "#ea827d",
+          "#feb2ac",
+          "#fee8e6"
+        ]
+      },
+      "danger-pressed": {
+        "role": "secondary",
+        "displayName": "Stop Red Pressed",
+        "canonical": "oklch(42.9% 0.117 23)",
+        "tonalRamp": [
+          "#200002",
+          "#4e0109",
+          "#752123",
+          "#994241",
+          "#bf6360",
+          "#e58681",
+          "#ffb1ac",
+          "#ffe8e6"
+        ]
+      },
+      "banner-bg": {
+        "role": "secondary",
+        "displayName": "Warning Umber",
+        "canonical": "oklch(29.8% 0.044 76)",
+        "tonalRamp": [
+          "#120901",
+          "#2f2210",
+          "#503f27",
+          "#705e45",
+          "#927f65",
+          "#b5a287",
+          "#d7c6af",
+          "#faecda"
+        ]
+      },
+      "banner-border": {
+        "role": "secondary",
+        "displayName": "Warning Umber Edge",
+        "canonical": "oklch(44.2% 0.078 77)",
+        "tonalRamp": [
+          "#140800",
+          "#362000",
+          "#593c02",
+          "#7a5b29",
+          "#9c7c4b",
+          "#c19f6d",
+          "#e1c49b",
+          "#ffebca"
+        ]
+      },
+      "plot-bg": {
+        "role": "neutral",
+        "displayName": "Plot Black",
+        "canonical": "oklch(18.6% 0.009 264)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "plate-bg": {
+        "role": "neutral",
+        "displayName": "Readout Glass",
+        "canonical": "rgba(17, 19, 23, 0.90)",
+        "tonalRamp": [
+          "#111317",
+          "#16181c",
+          "#1b1d22",
+          "#23262d",
+          "#2c3038",
+          "#363a44",
+          "#9aa1ab",
+          "#e7e8ea"
+        ]
+      },
+      "curve": {
+        "role": "tertiary",
+        "displayName": "Spectrum Ice",
+        "canonical": "oklch(79.6% 0.111 245)",
+        "tonalRamp": [
+          "#000b24",
+          "#00274e",
+          "#004578",
+          "#19669b",
+          "#4188c0",
+          "#65ace6",
+          "#96d0ff",
+          "#d8f2ff"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The strongest tone in the live readout plate; tabular figures."
+      },
+      "display-compact": {
+        "displayName": "Display compact",
+        "purpose": "The readout tone in the recording window."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Window and page titles, a recording's file name, an experiment's question."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Every control, row and paragraph; the application font."
+      },
+      "body-strong": {
+        "displayName": "Body strong",
+        "purpose": "Primary buttons, breadcrumb titles, collapsible section headers."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Muted group labels inside a page, written as is."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Navigation-row values, axis titles, the hover box."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Muted plot captions above the graphs, colour-bar titles, sound-lane labels and the level meter reading (tabular figures); nothing is smaller than 9 pt."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "hover-refresh",
+        "value": "0.1s",
+        "purpose": "The hover box re-reads the value under a still pointer at most 10 times a second while the picture scrolls."
+      },
+      {
+        "name": "meter-peak-hold",
+        "value": "1.5s",
+        "purpose": "The level meter's peak-hold tick holds 1.5 s; the bar falls 1.5 dB per reading."
+      },
+      {
+        "name": "meter-clip",
+        "value": "2s",
+        "purpose": "CLIP stays lit for 2 s after a peak at or above -0.3 dBFS."
+      },
+      {
+        "name": "ruler-flash",
+        "value": "1.2s",
+        "purpose": "A ruler or colour-bar click lights the View section header it opens in Selection Slate for 1.2 s."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "min-window",
+        "value": "1280px x 720px"
+      },
+      {
+        "name": "default-window",
+        "value": "1440px x 880px"
+      },
+      {
+        "name": "inspector",
+        "value": "340px (min 320px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The page's one main action: full width, 38 px, Action Blue with white text, optional glyph; hover and press go darker.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\"><polygon points=\"6,4 16,10 6,16\" fill=\"#ffffff\"/></svg><span>Play</span></button>",
+      "css": ".ds-btn-primary { font-family: 'Segoe UI', sans-serif; font-size: 10pt; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 38px; background: #2f6fd6; color: #ffffff; border: 1px solid #3d7fe6; border-radius: 6px; padding: 5px 12px; font-weight: 600; cursor: pointer; } .ds-btn-primary:hover { background: #2a64c2; } .ds-btn-primary:active { background: #2458ad; } .ds-btn-primary:focus-visible { outline: none; border-color: #ffffff; } .ds-btn-primary:disabled { background: #2c3038; border-color: #3c414c; color: #6b717a; }"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default secondary action: control grey, 6 px radius.",
+      "html": "<button class=\"ds-btn\">Fit colours</button>",
+      "css": ".ds-btn { font-family: 'Segoe UI', sans-serif; font-size: 10pt; background: #2c3038; color: #e7e8ea; border: 1px solid #3c414c; border-radius: 6px; padding: 5px 12px; cursor: pointer; } .ds-btn:hover { background: #353a44; } .ds-btn:active { background: #262a31; } .ds-btn:focus-visible { outline: none; border-color: #4fa3ff; } .ds-btn:disabled { color: #6b717a; }"
+    },
+    {
+      "name": "Danger Button (running)",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "What a primary button becomes while its tool runs: Stop.",
+      "html": "<button class=\"ds-btn-danger\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 20 20\"><rect x=\"5\" y=\"5\" width=\"10\" height=\"10\" rx=\"1.5\" fill=\"#e7e8ea\"/></svg><span>Stop</span></button>",
+      "css": ".ds-btn-danger { font-family: 'Segoe UI', sans-serif; font-size: 10pt; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 38px; background: #a33a3a; color: #e7e8ea; border: 1px solid #bb4a4a; border-radius: 6px; padding: 5px 12px; cursor: pointer; } .ds-btn-danger:hover { background: #933434; } .ds-btn-danger:active { background: #842f2f; } .ds-btn-danger:focus-visible { outline: none; border-color: #ffffff; }"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segment-checked",
+      "description": "Joined buttons for a two-to-four-way choice; the chosen one fills Action Blue.",
+      "html": "<div class=\"ds-seg\"><button class=\"ds-seg-btn ds-on\">Absolute</button><button class=\"ds-seg-btn\">Tones</button><button class=\"ds-seg-btn\">Changes</button><button class=\"ds-seg-btn\">Unusual</button></div>",
+      "css": ".ds-seg { display: flex; } .ds-seg-btn { font-family: 'Segoe UI', sans-serif; font-size: 10pt; flex: 1; background: #2c3038; color: #e7e8ea; border: 1px solid #3c414c; border-radius: 0; padding: 5px 10px; cursor: pointer; } .ds-seg-btn:first-child { border-radius: 6px 0 0 6px; } .ds-seg-btn:last-child { border-radius: 0 6px 6px 0; } .ds-seg-btn:hover { background: #353a44; } .ds-seg-btn.ds-on { background: #2f6fd6; border-color: #3d7fe6; color: #ffffff; } .ds-seg-btn.ds-on:hover { background: #2a64c2; } .ds-seg-btn.ds-on:disabled { background: #2c3646; border-color: #3c5a86; color: #9aa1ab; } .ds-seg-btn:focus-visible { outline: none; border-color: #4fa3ff; } .ds-seg-btn.ds-on:focus-visible { border-color: #ffffff; }"
+    },
+    {
+      "name": "Inspector Header",
+      "kind": "nav",
+      "refersTo": "pill-checked",
+      "description": "The inspector's segment bar: Tools / View / Mic pills in a field-black well. A pill can carry a count (unread chat) as a small Action Blue badge.",
+      "html": "<div class=\"ds-segbar\"><button class=\"ds-pill ds-on\">Tools</button><button class=\"ds-pill\">View</button><button class=\"ds-pill\">Mic</button></div>",
+      "css": ".ds-segbar { display: flex; gap: 3px; height: 36px; box-sizing: border-box; padding: 3px; background: #16181c; border: 1px solid #363a44; border-radius: 8px; width: 308px; } .ds-pill { font-family: 'Segoe UI', sans-serif; font-size: 10pt; flex: 1; background: transparent; color: #9aa1ab; border: 1px solid transparent; border-radius: 6px; padding: 4px 8px; cursor: pointer; } .ds-pill:hover { color: #e7e8ea; } .ds-pill.ds-on { background: #2c3646; border-color: #3c5a86; color: #4fa3ff; } .ds-pill:focus-visible { outline: none; border-color: #4fa3ff; } .ds-pill.ds-on:focus-visible { border-color: #ffffff; } .ds-badge { display: inline-block; min-width: 16px; height: 16px; box-sizing: border-box; padding: 0 5px; margin-left: 6px; border-radius: 8px; background: #2f6fd6; color: #ffffff; font-size: 9pt; font-weight: 600; line-height: 16px; text-align: center; }"
+    },
+    {
+      "name": "Navigation Row",
+      "kind": "nav",
+      "refersTo": "navrow",
+      "description": "A full-width 38 px row that opens a tool page; running tools show a blue dot and blue value.",
+      "html": "<div class=\"ds-navlist\"><button class=\"ds-navrow\"><span class=\"ds-nav-title\">Sweep</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"#9aa1ab\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"8,5 13,10 8,15\"/></svg></button><button class=\"ds-navrow ds-active\"><span class=\"ds-dot\"></span><span class=\"ds-nav-title\">Play a tone</span><span class=\"ds-nav-value\">1,000 Hz</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"#9aa1ab\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"8,5 13,10 8,15\"/></svg></button></div>",
+      "css": ".ds-navlist { width: 308px; background: #23262d; padding: 4px 0; } .ds-navrow { font-family: 'Segoe UI', sans-serif; font-size: 10pt; display: flex; align-items: center; gap: 8px; width: 100%; height: 38px; background: transparent; color: #e7e8ea; border: 1px solid transparent; border-radius: 6px; padding: 0 8px; text-align: left; cursor: pointer; } .ds-nav-title { flex: 1; } .ds-nav-value { font-size: 9pt; color: #9aa1ab; } .ds-navrow.ds-active .ds-nav-value { color: #4fa3ff; } .ds-dot { width: 6px; height: 6px; border-radius: 50%; background: #4fa3ff; } .ds-navrow:hover { background: #2c3038; } .ds-navrow:active { background: #262a31; } .ds-navrow:focus-visible { outline: none; border-color: #4fa3ff; }"
+    },
+    {
+      "name": "Field Row",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A form row: label left (the field's buddy, naming it for screen readers), field-black spin box right with a 3:1 field edge; focus turns the border blue.",
+      "html": "<label class=\"ds-field-row\"><span>Frequency</span><input class=\"ds-input\" value=\"1,000 Hz\"></label>",
+      "css": ".ds-field-row { font-family: 'Segoe UI', sans-serif; font-size: 10pt; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 308px; color: #e7e8ea; } .ds-input { font-family: 'Segoe UI', sans-serif; font-size: 10pt; width: 130px; min-height: 20px; background: #16181c; color: #e7e8ea; border: 1px solid #6b717a; border-radius: 6px; padding: 3px 6px; } .ds-input:focus-visible { outline: none; border-color: #4fa3ff; } .ds-input:disabled { color: #6b717a; }"
+    },
+    {
+      "name": "Collapsible Section",
+      "kind": "custom",
+      "refersTo": "inspector",
+      "description": "A bold folding header with a muted chevron; sections stack between hairline dividers.",
+      "html": "<div class=\"ds-sections\"><button class=\"ds-collapse\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"#9aa1ab\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"5,8 10,13 15,8\"/></svg><span>Colours</span></button><div class=\"ds-divider\"></div><button class=\"ds-collapse\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"#9aa1ab\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"8,5 13,10 8,15\"/></svg><span>Analysis</span></button></div>",
+      "css": ".ds-sections { width: 308px; background: #23262d; } .ds-collapse { font-family: 'Segoe UI', sans-serif; font-size: 10pt; display: flex; align-items: center; gap: 4px; width: 100%; background: transparent; color: #e7e8ea; border: 1px solid transparent; border-radius: 6px; padding: 7px 2px; font-weight: 600; text-align: left; cursor: pointer; } .ds-collapse:hover { color: #ffffff; } .ds-collapse:focus-visible { outline: none; border-color: #4fa3ff; } .ds-divider { height: 1px; background: #363a44; margin: 4px 0; }"
+    },
+    {
+      "name": "Readout Plate",
+      "kind": "card",
+      "refersTo": "plate",
+      "description": "The translucent (90%) tone readout over the picture's top-left corner, with status chips; long lines end in … and chips wrap; a one-line compact form for short pictures.",
+      "html": "<div class=\"ds-plate-bed\"><div class=\"ds-plate\"><div class=\"ds-plate-big\">120 Hz</div><div class=\"ds-plate-line\">B2 -49¢ · -48 dBFS · 34 dB above its surroundings</div><div class=\"ds-plate-chips\"><span style=\"color:#ff5c5c\">REC 0:12</span>&nbsp;&nbsp;&nbsp;<span style=\"color:#3ecf8e\">Monitoring</span></div></div></div>",
+      "css": ".ds-plate-bed { background: #111317; padding: 24px; } .ds-plate { display: inline-block; font-family: 'Segoe UI', sans-serif; background: rgba(17, 19, 23, 0.90); border: 1px solid #363a44; border-radius: 8px; padding: 10px 16px 12px; color: #e7e8ea; } .ds-plate-big { font-size: 28pt; font-weight: 600; font-feature-settings: 'tnum' 1; min-width: 200px; } .ds-plate-line { font-size: 10pt; color: #9aa1ab; margin-top: 2px; font-feature-settings: 'tnum' 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-plate-chips { font-size: 10pt; margin-top: 2px; }"
+    },
+    {
+      "name": "Level Meter",
+      "kind": "custom",
+      "refersTo": "toolbar",
+      "description": "Toolbar input meter, -60 to 0 dBFS: green, amber from 85%, red at the end; peak-hold tick; reading at right.",
+      "html": "<div class=\"ds-toolbar\"><div class=\"ds-meter\"><div class=\"ds-meter-track\"><div class=\"ds-meter-bar\" style=\"width:35%\"></div><div class=\"ds-meter-hold\" style=\"left:36%\"></div></div><span class=\"ds-meter-text\">-39 dB</span></div></div>",
+      "css": ".ds-toolbar { background: #1f2228; border-bottom: 1px solid #363a44; padding: 4px 6px; } .ds-meter { position: relative; width: 150px; height: 20px; box-sizing: border-box; background: #16181c; border: 1px solid #363a44; border-radius: 5px; font-family: 'Segoe UI', sans-serif; } .ds-meter-track { position: absolute; left: 2px; top: 2px; bottom: 2px; width: 96px; overflow: hidden; border-radius: 3px; } .ds-meter-bar { height: 100%; border-radius: 3px; background: linear-gradient(90deg, #3ecf8e 0px, #3ecf8e 72px, #f5b942 82px, #ff5c5c 96px); background-size: 96px 100%; } .ds-meter-hold { position: absolute; top: 0; bottom: 0; width: 1.5px; background: #e7e8ea; } .ds-meter-text { position: absolute; right: 4px; top: 0; bottom: 0; display: flex; align-items: center; font-size: 9pt; color: #e7e8ea; font-feature-settings: 'tnum' 1; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Instrument and its Inspector",
+    "overview": "Audio Lab is a dark, quiet workbench built around one bright thing: the spectrogram. The picture takes the left of the window and holds nearly all the colour on screen; everything else is a stack of near-black greys separated by one-pixel hairlines. A single right-hand inspector, 340 px wide, is the only control surface. It shows the Tools, View and Mic pages under a segmented header and turns into whatever tool you open, with a breadcrumb back. The picture and its readouts set the hierarchy; the chrome never competes with them.\n\nThe world is Qt's Fusion style restyled by one application stylesheet: Segoe UI at 10 pt, gently rounded controls (6 px), 8 px surfaces, painted line icons on a 20 px grid, and one blue for everything interactive. Density is that of a desktop instrument: compact rows (38 px navigation rows, 10 px row gaps), labels on the left, controls on the right, detail in tooltips and small info icons rather than on the page. The spectrogram itself follows Friture: the same modified CMRmap colours, the same \"PSD (dB)\" units, and a white hover box with black text.\n\nThe look is fixed by the product: \"restructure, keep the look\". New surfaces extend this world; they do not reinterpret it.",
+    "keyCharacteristics": [
+      "Picture first: the spectrogram, colour bar and spectrum fill the window; chrome is grey and small.",
+      "One inspector on the right, segmented header plus breadcrumb pages, never a second control area.",
+      "Tonal layering and hairlines instead of shadows.",
+      "One blue for action, selection and focus; green, amber and red only for state.",
+      "Painted vector glyphs, one stroke weight, round caps.",
+      "One-line labels; explanation lives in tooltips and info tips."
+    ],
+    "rules": [
+      {
+        "name": "The Picture Owns Colour Rule",
+        "body": "Saturated colour belongs to the spectrogram, colour bar and spectrum. The chrome around them is the grey ladder plus blue for interaction and the state colours for state; nothing else.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue means \"you can act here\" or \"this is chosen\": focus, selection, checked, primary action, a running tool. It is never decoration, and no second accent hue exists.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Is Live Rule",
+        "body": "Red marks recording, clipping, the strongest peak and the Stop state of a running tool. It never decorates and never marks an ordinary error label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Steady Number Rule",
+        "body": "Numbers that update live (the readout's tone, its detail line, the level meter's reading) use tabular figures so the line never jitters.",
+        "section": "typography"
+      },
+      {
+        "name": "The As-Written Rule",
+        "body": "Labels, section names and buttons are sentence case as written. Uppercase appears only in the plot name inside a plot caption, following Friture, and in the CLIP and REC flags.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Surfaces separate by a one-step tonal change and a 1 px border, never by shadow or glow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glass Plate Rule",
+        "body": "Anything laid over the picture is translucent plot black with a hairline edge, so the picture stays visible behind it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do take every colour, margin and row gap from `audiolab/theme.py` (`PAGE_MARGIN` 16 px, `ROW_GAP` 10 px); new widgets get their look from the stylesheet's object names (`primary`, `danger`, `segment`, `pill`, `navrow`, `card`, `plate`, `banner`, `title`, `muted`, `section`).",
+      "Do give each inspector page one full-width primary button for its main action, switching to danger while that action runs.",
+      "Do open new tools as inspector pages with a breadcrumb back, and list them as navigation rows.",
+      "Do keep labels to one line and put the explanation in a tooltip or a 16 px info tip.",
+      "Do show focus as a Signal Blue border on every focusable control (white on blue and red fills), and keep pictures, plots and page scroll areas out of the Tab order.",
+      "Do call `widgets.install_keys_to_focus` on every window with single-key shortcuts.",
+      "Do paint new icons with `theme.glyph`: 20 px grid, 1.6 px stroke, round caps and joins.",
+      "Do use tabular figures for any number that updates live."
+    ],
+    "donts": [
+      "Don't add shadows, glows or gradients to chrome; separate surfaces with a tonal step and a 1 px hairline.",
+      "Don't introduce a second accent hue, or use blue, green, amber or red for decoration.",
+      "Don't use red for anything but recording, clipping, the strongest peak and Stop.",
+      "Don't add a second control area (a toolbar of equal buttons, a tab stack of settings); controls belong in the inspector, rare actions in the More menu.",
+      "Don't change the spectrogram's palettes, units or ranges to suit the chrome; they are fixed by the engine and match Friture.",
+      "Don't put paragraphs on control pages; Learn is the one reading page.",
+      "Don't use characters or emoji as icons."
+    ]
+  }
+}
