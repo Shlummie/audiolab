@@ -350,33 +350,6 @@ def pct(xs, q) -> float:
     return float(np.percentile(xs, q)) if len(xs) else float("nan")
 
 
-def room_response(fs: int, rt60_s: float, distance_m: float, gain_db: float = -10.0, volume_m3: float = 50.0,
-                  directivity: float = 2.0, seed: int = 0) -> np.ndarray:
-    """A simple room impulse response: the direct sound (gain_db at 1 m, falling 6 dB per doubling of distance)
-    and a diffuse tail decaying 60 dB in rt60_s, as strong as the direct sound at the critical distance
-    0.057 sqrt(directivity x volume / rt60)."""
-    rng = np.random.default_rng(seed)
-    g = 10 ** (gain_db / 20)
-    delay = round(distance_m / 343.0 * fs)
-    n = delay + int(1.2 * rt60_s * fs)
-    h = np.zeros(n)
-    h[delay] = g / distance_m
-    rc = 0.057 * np.sqrt(directivity * volume_m3 / rt60_s)
-    t = np.arange(n - delay - 1) / fs
-    tail = rng.standard_normal(len(t)) * np.exp(-6.91 * t / rt60_s) * (1 - np.exp(-t / 0.003))
-    tail *= (g / rc) / np.sqrt(float(np.sum(tail * tail)))
-    h[delay + 1:] += tail
-    return h
-
-
-def pink_noise(n: int, fs: int, dbfs: float, seed: int = 0) -> np.ndarray:
-    """n samples of pink-ish room noise (pink above 50 Hz) at dbfs RMS (20 log10 RMS)."""
-    spec = np.fft.rfft(np.random.default_rng(seed).standard_normal(n))
-    spec /= np.sqrt(np.maximum(np.fft.rfftfreq(n, 1 / fs), 50.0))
-    noise = np.fft.irfft(spec, n)
-    return noise * (10 ** (dbfs / 20) / np.sqrt(float(np.mean(noise * noise))))
-
-
 def _jsonable(o):
     if isinstance(o, (np.floating, np.integer)):
         return o.item()

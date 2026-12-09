@@ -1,0 +1,131 @@
+name: ios
+
+on:
+  push:
+    branches: [ios]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-linux:
+    name: AudioLabCore on Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container: swift:6.2
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the AudioLabCore package
+        run: swift test --package-path ios/Packages/AudioLabCore
+
+  ios:
+    name: Build and test on the iOS simulator
+    needs: core-linux
+    runs-on: macos-26
+    timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: ios
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest Xcode 26
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -n 1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Test the AudioLabCore package
+        run: swift test --package-path Packages/AudioLabCore
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Pick an iPhone simulator
+        id: sim
+        run: |
+          UDID=$(xcrun simctl list devices available --json | python3 -c '
+          import json, re, sys
+          devices = json.load(sys.stdin)["devices"]
+          def version(key):
+              m = re.search(r"iOS-(\d+)-(\d+)", key)
+              return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+          for runtime in sorted((k for k in devices if "iOS" in k), key=version, reverse=True):
+              phones = [d for d in devices[runtime] if d["name"].startswith("iPhone")]
+              if phones:
+                  pro = [d for d in phones if d["name"].endswith(" Pro")]
+                  chosen = (pro or phones)[0]
+                  print(chosen["udid"])
+                  print("Simulator:", chosen["name"], runtime, file=sys.stderr)
+                  break
+          ')
+          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build and test the app
+        run: |
+          set -o pipefail
+          mkdir -p build
+          xcodebuild test \
+            -project AudioLab.xcodeproj \
+            -scheme AudioLab \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -resultBundlePath build/AudioLab.xcresult \
+            -quiet \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee build/xcodebuild.log
+
+      - name: Summarize app test results
+        if: always()
+        run: |
+          if [ -d build/AudioLab.xcresult ]; then
+            xcrun xcresulttool get test-results summary --path build/AudioLab.xcresult > build/summary.json
+            xcrun xcresulttool get test-results tests --path build/AudioLab.xcresult > build/tests.json
+            python3 - <<'PY' | tee build/test-summary.txt
+          import json
+          summary = json.load(open("build/summary.json"))
+          print({k: summary.get(k) for k in ("result", "totalTestCount", "passedTests", "failedTests", "skippedTests")})
+          def walk(node, path=()):
+              name = node.get("name", "")
+              children = node.get("children", [])
+              if node.get("nodeType") == "Test Case" and node.get("result") == "Failed":
+                  messages = [c.get("name", "") for c in children if c.get("nodeType") == "Failure Message"]
+                  print("FAILED", " / ".join(path + (name,)), *messages, sep="\n  ")
+              for child in children:
+                  walk(child, path + ((name,) if name else ()))
+          for node in json.load(open("build/tests.json")).get("testNodes", []):
+              walk(node)
+          PY
+          fi
+
+      - name: Export UI test screenshots
+        if: always()
+        run: |
+          mkdir -p build/screenshots
+          if [ -d build/AudioLab.xcresult ]; then
+            xcrun xcresulttool export attachments --path build/AudioLab.xcresult --output-path build/screenshots || true
+          fi
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: ios/build/screenshots
+          if-no-files-found: ignore
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: |
+            ios/build/xcodebuild.log
+            ios/build/test-summary.txt
+          if-no-files-found: ignore

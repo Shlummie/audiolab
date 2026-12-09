@@ -10,16 +10,13 @@ one engine. The user is new to audio; explain results in plain words.
   `chat_send`, `chat_listen`, `chat_decode`.
 - CLI, one JSON object on stdout: `.venv\Scripts\audiolab.exe <command>` (`devices`, `listen`, `analyze`,
   `recordings`, `tone`, `zebra`, `run`, `doppler`, `map`, `monitor`, `hum`, `compare`, `gain`, `chat`
-  (`send`, `listen`, `decode`), `doom`, `setup`). `--help` lists every option; `FEATURES.md` gives every feature,
-  where it lives and its default.
+  (`send`, `listen`, `decode`), `setup`). `--help` lists every option; `FEATURES.md` gives every feature, where
+  it lives and its default.
 
 ## Ground rules on this PC
 - Don't open windows unless asked. Only the app (`audiolab` with no command, `gui`, or `audiolab FILE` with an
-  existing file), the zebra experiment (`zebra` / `run_zebra_experiment`: full-screen stripes) and `doom` are
-  visible; pictures render offscreen.
-- `doom` (CLI only, no MCP tool): only when the user asks. It opens a maximised window and plays the sound
-  modem's hiss from 1.4 to 14.8 kHz (`--level`, total, -90 to -20 dB; default -30) the whole time the window is
-  open, and listens to the mic for a controller app's button tones (450-1150 Hz; spec in `controltones.py`).
+  existing file) and the zebra experiment (`zebra` / `run_zebra_experiment`: full-screen stripes) are visible;
+  pictures render offscreen.
 - Sound is audible: keep tones at -30 dB or quieter and short; 15 kHz and up bothers pets. Ask before anything
   loud or long.
 - Secret chat (`chat send` / `chat_send`) plays 18-20 kHz sound: most adults can't hear it, but pets and young
@@ -165,12 +162,6 @@ one engine. The user is new to audio; explain results in plain words.
     quieter it could have been and still decode) and `freq_offset_hz` (the speaker/mic clock difference or
     movement). Only messages whose checksums pass are listed; none is `[]`. The mic, speakers or file need a
     sample rate of 44.1 kHz or more, else a plain `error`.
-- `doom` (returns when its window closes): `result` (`won`, `lost` or `quit`: the last game's outcome), `games`,
-  `results` (each finished game), `kills`, `monsters_left`, `map`, `seed`, `seconds`, `button_presses` (per
-  button, while playing), `link` (`state`, `raw_kbps` (what the plan carries), `goodput_kbps` (what arrived),
-  `packets_ok`, `packets_dropped`, `loss`, `clock_ppm`), `frames_drawn`, `microphone`, `speakers`,
-  `mic_rate_hz`, `speaker_rate_hz`, `level_db`, `speaker_dropouts`. A start-up sound the mic didn't hear within
-  12 s, or a link too poor to plan, gives `error`.
 
 ## Code map (`audiolab\`)
 Engine modules import no Qt.
@@ -217,15 +208,6 @@ Engine modules import no Qt.
 - `video.py` videos via PyAV (FFmpeg in-process; `av` from `uv sync`; no Qt): `probe` / `VideoInfo`,
   `read_audio` (sound track on the first frame's clock), `FrameReader.frame_at`, `FrameServer` (decodes on its
   own thread) · `video_panel.py` (the GUI thread only requests a time and draws the frame).
-- Doom through sound: `doom\` the game (`sim.py` integer-only rules, `generate_map`, `Map.to_bytes`; `session.py`
-  `Controls` (`from_buttons`) and real-time `Session`; `sync.py` the world once plus 20 state packets a second
-  (`world_bytes`, `Snapshotter`: keyframes and deltas) and `ClientGame` (rebuilds the game from packets,
-  interpolates monsters, predicts the player, draws the frame; thread-safe); `render.py` the 320×200 first-person
-  `Renderer`: every colour and texture is made here (procedural textures from the world's 1-byte seed; nothing
-  visual crosses the link)) · `soundlink.py` the sound modem (its docstring is the spec: subcarriers, sounding,
-  bit loading, echo cancelling, packets) · `controltones.py` the controller's button tones (its docstring is the
-  spec a controller app follows; `ControlReceiver`, reference `ControlSender`) · `sounddoom.py` the session
-  (server and client halves sharing only the sound) + `sounddoom_window.py`.
 
 ## Developing
 - The package is installed editable: code changes apply on the next command or MCP call.

@@ -114,19 +114,6 @@ one not heard back offers **Send again in Far**. Others' messages note only when
 messages* (on) decodes every lane while the app listens. It needs a mic and speakers at 44,100 Hz or more. The
 command line and AI agents can send, listen and decode too (`chat` below).
 
-**Doom through sound** (`audiolab doom`). A small first-person shooter split in two halves that share nothing
-but sound. One half runs the game; it sends the level once and then 20 small updates a second (where you are,
-where every monster is, shots, health, ammo) through a sound modem on your speakers, a quiet hiss between 1,400
-and 14,800 Hz. The other half listens with the mic, rebuilds the game from what it hears and draws it in the
-window as a normal first-person view. No colours or pictures travel: the level says which of five wall textures
-each wall uses, and the screen side paints the textures, monsters and status bar itself, as Doom does from its
-files on disk. You play it with sound too: a controller app plays one steady tone per held button, forward 450 Hz,
-back 550, turn left 650, turn right 750, strafe left 850, strafe right 950, fire 1050 and next weapon 1150
-(several at once are fine; `audiolab\controltones.py` has the full spec for writing one). Your own moves show at
-once (the screen side hears your controller too); monsters glide a tenth of a second or two behind. It starts by
-tuning the link to your speakers, mic and room (stay quiet for about five seconds). A quiet room and the mic near
-the speakers help most. Esc quits.
-
 ## Experiments
 
 | Experiment | You need | You'll see |
@@ -309,9 +296,9 @@ folder) prints one JSON object, or `{"error": ...}` with exit code 1 on failure.
 .venv\Scripts\audiolab.exe monitor summary --since 2h     the Room monitor's events, steady sounds, correlations
 ```
 
-The other commands are `recordings`, `tone`, `zebra`, `doppler`, `compare`, `map`, `gain`, `hum`, `chat`, `doom`
-and `setup` (`chat send "hi"` plays a secret chat message, `chat listen` decodes what the mic hears, `chat decode
-FILE` what a recording holds; `doom` opens Doom through sound).
+The other commands are `recordings`, `tone`, `zebra`, `doppler`, `compare`, `map`, `gain`, `hum`, `chat` and `setup`
+(`chat send "hi"` plays a secret chat message, `chat listen` decodes what the mic hears, `chat decode FILE` what a
+recording holds).
 Every command that reads a file also takes videos (their sound track) and other sound files FFmpeg can read
 (e.g. `.m4a`). `--help` on any command lists every option. `AGENTS.md` has the ground rules and what the JSON
 fields mean; `FEATURES.md` lists every feature, where it lives and its default.

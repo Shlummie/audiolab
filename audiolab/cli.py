@@ -28,8 +28,6 @@ on failure it prints {"error": "..."} and exits with code 1.
                                     records the mic to check it came back); chat listen --seconds 10 decodes the
                                     messages the mic hears; chat decode FILE the messages in a recording
                                     (snr_at_least true: snr_db hit its 30 dB cap, so it and spare_db are lower bounds)
-  audiolab doom                     Doom through sound: the game's world and state reach the screen only through a
-                                    sound modem, controls come back as button tones from a controller app (a window)
   audiolab setup                    (re)create shortcuts and the agent MCP config for this folder
   audiolab mcp                      run the MCP server on stdio
 """
@@ -43,7 +41,7 @@ import traceback
 from pathlib import Path
 
 COMMANDS = ("gui", "devices", "listen", "analyze", "recordings", "tone", "zebra", "run", "setup", "mcp", "doppler",
-            "monitor", "map", "compare", "hum", "gain", "chat", "doom")
+            "monitor", "map", "compare", "hum", "gain", "chat")
 CHAT_TAIL_S = 1.0         # chat send --listen keeps recording this long after the message ends
 CHAT_LEVEL_DB = (-90.0, -6.0)   # chat send --level, as the MCP tool (the app's slider stops at -10, quieter is enough)
 FILE_HELP = "a sound file (WAV, FLAC, MP3, OGG, M4A...) or a video (MP4, MOV, MKV, WebM...: its sound track)"
@@ -640,27 +638,6 @@ def cmd_chat(args) -> dict:
         raise LabError(str(e)) from e
 
 
-def cmd_doom(args) -> dict:
-    from . import lab, soundlink
-    from .lab import LabError
-    dev = lab.find_input(args.device)
-    rate = lab.pick_rate(dev, args.rate)
-    if not 1 <= args.channel <= dev.channels:
-        raise LabError(f"{dev.name} has {dev.channels} channel(s); channel {args.channel} doesn't exist.")
-    from .sounddoom import SoundDoom
-    try:
-        game = SoundDoom(dev, rate, args.channel - 1, level_db=args.level, map_name=args.map, seed=args.seed,
-                         monsters=args.monsters)
-        from .sounddoom_window import play
-        result = play(game)
-    except soundlink.LinkError as e:
-        raise LabError(str(e)) from e
-    if result["error"]:
-        raise LabError(result["error"])
-    del result["error"]
-    return result
-
-
 def build_parser() -> argparse.ArgumentParser:
     from . import spoof
     from .experiments import EXPERIMENTS
@@ -853,17 +830,6 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--lanes", type=int,
                    help=f"the chat's lane count: {', '.join(map(str, chat.LANE_COUNTS))} (default: try each)")
     c.set_defaults(run=cmd_chat)
-
-    p = sub.add_parser("doom", help="Doom through sound: the game reaches the screen only through a sound modem, "
-                                    "controlled by button tones (opens a window)")
-    p.add_argument("--level", type=float, default=-30.0,
-                   help="the modem's loudness, total dB below full scale, -90 to -20 (default -30)")
-    p.add_argument("--map", choices=("arena", "random"), default="arena",
-                   help="arena (default) or a map generated from --seed")
-    p.add_argument("--seed", type=int, help="the game's seed (default: random)")
-    p.add_argument("--monsters", type=int, help="how many monsters (default: one per spare spawn point)")
-    _input_args(p)
-    p.set_defaults(run=cmd_doom)
 
     sub.add_parser("gui", help="open the app")
     sub.add_parser("mcp", help="run the MCP server on stdio (for AI agents)")
